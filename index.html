@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HI BB! ❤️</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            display: flex; 
+            justify-content: flex-end;   /* Push container to the right */
+            align-items: center;         /* Keep it vertically centered */
+            height: 100vh; 
+            margin: 0; 
+            overflow: hidden; 
+            padding-right: 150px;        /* Optional: add spacing from the edge */
+        }
+
+        /* Video background styling */
+        #bg-video {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            object-fit: cover; 
+            z-index: -1; 
+        }
+
+        .container { 
+            text-align: center; 
+            background: rgba(255, 255, 255, 0.8); 
+            backdrop-filter: blur(10px);
+            padding: 50px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 400px;
+        }
+
+        h1 { color: #d63384; font-size: 2.2em; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
+        
+        .buttons { margin-top: 30px; position: relative; height: 60px; }
+        
+        button { font-size: 1.2em; padding: 12px 25px; border: none; border-radius: 10px; cursor: pointer; transition: 0.3s; }
+        
+        #yesBtn { background-color: #ff4d6d; color: white; margin-right: 20px; box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4); }
+        
+        #noBtn { background-color: #eee; color: #333; position: absolute; }
+    </style>
+</head>
+<body>
+
+    <!-- Video background -->
+    <video autoplay muted loop id="bg-video">
+        <source src="background.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <!-- Background music (hidden by default) -->
+    <audio id="bg-music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div class="container">
+        <h1>Will you be my Valentine, wabwab? 🌹</h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">Yes!</button>
+            <button id="noBtn" onmouseover="moveButton()">No</button>
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            document.querySelector('.container').innerHTML = 
+                "<h1>Yay! Wala kay choice ble, it's a date on the 14th. ❤️</h1>" +
+                "<p style='font-size:1.2em; color:#d63384;'>Isavuyouuuuu mucho!!</p>" +
+                "<img src='cat.gif' alt='Kissing Cat GIF' style='margin-top:20px; max-width:100%; border-radius:10px;'>";
+
+            // Play background music when Yes is clicked
+            const music = document.getElementById('bg-music');
+            music.play();
+        }
+    </script>
+</body>
+</html>
